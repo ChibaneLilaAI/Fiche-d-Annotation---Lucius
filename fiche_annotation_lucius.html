@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche d'Annotation - Lucius</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .login-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .login-box strong {
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .steps {
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            counter-increment: step-counter;
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            position: relative;
+            padding-left: 80px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        .car-diagram {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .car-svg-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .orientation-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .orientation-card {
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .orientation-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .orientation-card.right {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .orientation-card.left {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .orientation-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .orientation-card ul {
+            list-style: none;
+            text-align: left;
+            font-size: 0.95em;
+        }
+        
+        .orientation-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .orientation-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .important-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .important-note strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .equipment-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .equipment-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            transition: border-color 0.3s ease;
+        }
+        
+        .equipment-item:hover {
+            border-color: #667eea;
+        }
+        
+        .equipment-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .step:hover, .orientation-card:hover, .equipment-item:hover {
+                transform: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .orientation-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Fiche d'Annotation - Lucius</h1>
+            <p>Guide pour l'annotation des équipements automobiles</p>
+        </div>
+        
+        <div class="content">
+            <!-- Section Connexion -->
+            <div class="section">
+                <h2>🔐 Connexion à la plateforme</h2>
+                <div class="login-box">
+                    <strong>Dashboard Lucius :</strong><br>
+                    <a href="https://app.lucius-ai.com/login" target="_blank" style="color: #667eea; text-decoration: none; font-size: 1.1em;">
+                        https://app.lucius-ai.com/login
+                    </a>
+                    <div style="margin-top: 20px; background: white; padding: 15px; border-radius: 8px; border: 2px dashed #667eea;">
+                        <strong style="color: #667eea; font-size: 1.1em;">📋 Identifiants :</strong><br>
+                        <div style="margin-top: 15px; font-size: 1.05em; line-height: 2;">
+                            <strong>Nom d'utilisateur / Email :</strong> <span style="color: #667eea; font-weight: bold;">lucius-admin@gmail.com</span><br>
+                            <strong>Mot de passe :</strong> <span style="color: #667eea; font-weight: bold;">trusto_IA_123456_</span>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Étapes -->
+            <div class="section">
+                <h2>📋 Procédure d'annotation</h2>
+                <div class="steps">
+                    <div class="step">
+                        <strong>Connexion</strong><br>
+                        Connectez-vous au dashboard Lucius avec vos identifiants
+                    </div>
+                    
+                    <div class="step">
+                        <strong>Accès au module</strong><br>
+                        Cliquez sur <strong>"Administration"</strong> dans le menu principal
+                    </div>
+                    
+                    <div class="step">
+                        <strong>Moteur de correction</strong><br>
+                        Sélectionnez <strong>"Moteur de correction"</strong>
+                    </div>
+                    
+                    <div class="step">
+                        <strong>Sélection de l'image</strong><br>
+                        Choisissez une image de véhicule à annoter
+                    </div>
+                    
+                    <div class="step">
+                        <strong>Modération</strong><br>
+                        À droite de l'image, vous verrez <strong>3 boutons</strong>. Cliquez sur ces boutons puis choisissez <strong>"Modérer"</strong>
+                    </div>
+                    
+                    <div class="step">
+                        <strong>Annotation</strong><br>
+                        Commencez l'annotation des équipements en respectant les orientations (droite/gauche)
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Schéma -->
+            <div class="section">
+                <h2>🚘 Orientation du véhicule</h2>
+                
+                <div class="important-note">
+                    <strong>⚠️ IMPORTANT :</strong>
+                    L'orientation DROITE/GAUCHE est définie du point de vue du conducteur assis dans le véhicule, pas de votre point de vue en regardant l'image !
+                </div>
+                
+                <div class="car-diagram">
+                    <h3 style="margin-bottom: 20px; color: #667eea;">Vue du dessus du véhicule</h3>
+                    <div class="car-svg-container">
+                        <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Carrosserie -->
+                            <rect x="100" y="100" width="200" height="400" fill="#e0e0e0" stroke="#333" stroke-width="3" rx="20"/>
+                            
+                            <!-- Capot avant -->
+                            <rect x="100" y="100" width="200" height="80" fill="#b0b0b0" stroke="#333" stroke-width="2"/>
+                            <text x="200" y="145" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">AVANT</text>
+                            
+                            <!-- Pare-brise -->
+                            <line x1="120" y1="180" x2="280" y2="180" stroke="#4a90e2" stroke-width="4"/>
+                            
+                            <!-- Habitacle -->
+                            <rect x="110" y="200" width="180" height="200" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
+                            
+                            <!-- Volant (gauche pour conduite à gauche) -->
+                            <circle cx="150" cy="280" r="25" fill="#333" stroke="#666" stroke-width="2"/>
+                            <text x="150" y="285" text-anchor="middle" font-size="12" fill="white" font-weight="bold">🚗</text>
+                            
+                            <!-- Siège conducteur -->
+                            <rect x="125" y="260" width="50" height="40" fill="#667eea" stroke="#333" stroke-width="1" rx="5"/>
+                            
+                            <!-- Siège passager -->
+                            <rect x="225" y="260" width="50" height="40" fill="#764ba2" stroke="#333" stroke-width="1" rx="5"/>
+                            
+                            <!-- Lunette arrière -->
+                            <line x1="120" y1="400" x2="280" y2="400" stroke="#4a90e2" stroke-width="4"/>
+                            
+                            <!-- Coffre -->
+                            <rect x="100" y="420" width="200" height="80" fill="#b0b0b0" stroke="#333" stroke-width="2"/>
+                            <text x="200" y="465" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">ARRIÈRE</text>
+                            
+                            <!-- Roues -->
+                            <rect x="70" y="140" width="30" height="60" fill="#333" rx="8"/>
+                            <rect x="300" y="140" width="30" height="60" fill="#333" rx="8"/>
+                            <rect x="70" y="400" width="30" height="60" fill="#333" rx="8"/>
+                            <rect x="300" y="400" width="30" height="60" fill="#333" rx="8"/>
+                            
+                            <!-- Flèches et labels GAUCHE -->
+                            <line x1="30" y1="300" x2="90" y2="300" stroke="#f5576c" stroke-width="4" marker-end="url(#arrowLeft)"/>
+                            <text x="60" y="285" text-anchor="middle" font-size="20" font-weight="bold" fill="#f5576c">GAUCHE</text>
+                            <text x="60" y="320" text-anchor="middle" font-size="12" fill="#f5576c">(Côté conducteur)</text>
+                            
+                            <!-- Flèches et labels DROITE -->
+                            <line x1="370" y1="300" x2="310" y2="300" stroke="#667eea" stroke-width="4" marker-end="url(#arrowRight)"/>
+                            <text x="340" y="285" text-anchor="middle" font-size="20" font-weight="bold" fill="#667eea">DROITE</text>
+                            <text x="340" y="320" text-anchor="middle" font-size="12" fill="#667eea">(Côté passager)</text>
+                            
+                            <!-- Marqueurs de flèche -->
+                            <defs>
+                                <marker id="arrowLeft" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                    <polygon points="0,5 10,0 10,10" fill="#f5576c"/>
+                                </marker>
+                                <marker id="arrowRight" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                    <polygon points="0,0 0,10 10,5" fill="#667eea"/>
+                                </marker>
+                            </defs>
+                            
+                            <!-- Labels supplémentaires -->
+                            <text x="200" y="50" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">↑ Direction de marche</text>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Cartes d'orientation -->
+                <div class="orientation-info">
+                    <div class="orientation-card left">
+                        <h3>🔴 CÔTÉ GAUCHE</h3>
+                        <p style="margin-bottom: 15px; font-style: italic;">Côté conducteur (France)</p>
+                        <ul>
+                            <li>✓ Aile avant gauche</li>
+                            <li>✓ Aile arrière gauche</li>
+                            <li>✓ Porte avant gauche</li>
+                            <li>✓ Porte arrière gauche</li>
+                            <li>✓ Rétroviseur gauche</li>
+                            <li>✓ Optique avant gauche</li>
+                            <li>✓ Optique arrière gauche</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="orientation-card right">
+                        <h3>🔵 CÔTÉ DROIT</h3>
+                        <p style="margin-bottom: 15px; font-style: italic;">Côté passager (France)</p>
+                        <ul>
+                            <li>✓ Aile avant droite</li>
+                            <li>✓ Aile arrière droite</li>
+                            <li>✓ Porte avant droite</li>
+                            <li>✓ Porte arrière droite</li>
+                            <li>✓ Rétroviseur droit</li>
+                            <li>✓ Optique avant droit</li>
+                            <li>✓ Optique arrière droit</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Exemples -->
+            <div class="section">
+                <h2>📝 Exemples d'équipements</h2>
+                <div class="equipment-examples">
+                    <div class="equipment-item">
+                        <strong>Éléments de carrosserie</strong>
+                        Ailes, portes, pare-chocs, capot, hayon, panneau arrière
+                    </div>
+                    
+                    <div class="equipment-item">
+                        <strong>Éclairage</strong>
+                        Optiques avant/arrière, feux de jour, anti-brouillards, clignotants
+                    </div>
+                    
+                    <div class="equipment-item">
+                        <strong>Rétroviseurs</strong>
+                        Boîtier, coque, glace (droit/gauche)
+                    </div>
+                    
+                    <div class="equipment-item">
+                        <strong>Habitacle</strong>
+                        Sièges, appuie-têtes, ceintures, garnitures de portes
+                    </div>
+                    
+                    <div class="equipment-item">
+                        <strong>Vitrage</strong>
+                        Pare-brise, vitres latérales, lunette arrière, custodes
+                    </div>
+                    
+                    <div class="equipment-item">
+                        <strong>Accessoires</strong>
+                        Tapis, roue de secours, cric, câbles de recharge
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Conseils -->
+            <div class="section">
+                <h2>💡 Conseils importants</h2>
+                <div class="important-note">
+                    <strong>✓ Vérifications essentielles :</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Toujours se mettre à la place du conducteur pour déterminer droite/gauche</li>
+                        <li>Vérifier la cohérence de l'annotation avec l'image</li>
+                        <li>Respecter la nomenclature exacte des équipements</li>
+                        <li>En cas de doute, consulter la liste complète des équipements (253 éléments)</li>
+                        <li>Signaler les équipements absents ou non visibles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
